@@ -1,0 +1,32 @@
+{
+  "name": "gvsu-worker-scheduling-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multanja/GVSU-Worker-Scheduling-App.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/multanja/GVSU-Worker-Scheduling-App/issues"
+  },
+  "homepage": "https://github.com/multanja/GVSU-Worker-Scheduling-App#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "globals": "^17.15.0",
+    "jsdoc": "^4.0.5",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
+  }
+}

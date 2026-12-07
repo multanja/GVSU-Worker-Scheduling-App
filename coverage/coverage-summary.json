@@ -1,0 +1,3 @@
+{"total": {"lines":{"total":176,"covered":158,"skipped":0,"pct":89.77},"statements":{"total":190,"covered":162,"skipped":0,"pct":85.26},"functions":{"total":36,"covered":31,"skipped":0,"pct":86.11},"branches":{"total":96,"covered":73,"skipped":0,"pct":76.04},"branchesTrue":{"total":0,"covered":0,"skipped":0,"pct":"Unknown"}}
+,"C:\\Users\\jasle\\Desktop\\GVSU WORKER SCHEDULING APP\\script.js": {"lines":{"total":176,"covered":158,"skipped":0,"pct":89.77},"functions":{"total":36,"covered":31,"skipped":0,"pct":86.11},"statements":{"total":190,"covered":162,"skipped":0,"pct":85.26},"branches":{"total":96,"covered":73,"skipped":0,"pct":76.04}}
+}
