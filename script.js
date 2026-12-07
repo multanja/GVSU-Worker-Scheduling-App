@@ -300,6 +300,25 @@ function renderAll() {
     renderEmployeeRequests();
     renderManagerRequests();
 }
+/**
+ * Checks whether an employee already has an overlapping shift.
+ *
+ * @param {Array} schedules - Existing employee schedules.
+ * @param {string} employee - Employee name.
+ * @param {string} date - Proposed shift date.
+ * @param {string} start - Proposed shift start time.
+ * @param {string} end - Proposed shift end time.
+ * @returns {boolean} True if a scheduling conflict exists.
+ */
+function hasSchedulingConflict(schedules, employee, date, start, end) {
+    return schedules.some(shift =>
+        shift.employee.trim().toLowerCase() ===
+            employee.trim().toLowerCase() &&
+        shift.date === date &&
+        start < shift.end &&
+        end > shift.start
+    );
+}
 
 // FORM SUBMISSIONS
 
@@ -399,6 +418,12 @@ document.getElementById("schedule-form")
 
         if (end <= start) {
             alert("The shift end time must be after the start time.");
+            return;
+        }
+        if (hasSchedulingConflict(
+            appData.schedules, employee, date, start, end
+        )) {
+            alert("Scheduling conflict: This employee already has a shift during this time.");
             return;
         }
 
