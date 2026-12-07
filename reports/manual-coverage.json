@@ -1,0 +1,212 @@
+[
+  {
+    "url": "http://127.0.0.1:5500/index.html",
+    "ranges": [
+      {
+        "start": 751,
+        "end": 768
+      },
+      {
+        "start": 857,
+        "end": 873
+      },
+      {
+        "start": 1121,
+        "end": 1129
+      },
+      {
+        "start": 2808,
+        "end": 2816
+      },
+      {
+        "start": 3988,
+        "end": 4074
+      },
+      {
+        "start": 4726,
+        "end": 5425
+      }
+    ],
+    "text": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>GVSU Worker Scheduling App</title>\r\n    <link rel=\"stylesheet\" href=\"style.css\">\r\n</head>\r\n\r\n<body>\r\n\r\n    <header>\r\n        <h1>GVSU Worker Scheduling App</h1>\r\n        <p>Student Employee Scheduling System</p>\r\n    </header>\r\n\r\n    <main>\r\n\r\n        <!-- LOGIN SECTION -->\r\n        <section id=\"login-section\">\r\n            <h2>Welcome!</h2>\r\n            <p>Select your role to continue.</p>\r\n\r\n<label for=\"login-employee-name\">Employee Name:</label>\r\n<input type=\"text\" id=\"login-employee-name\"\r\n       placeholder=\"Enter your full name\">\r\n\r\n            <button onclick=\"login('employee')\">\r\n                Employee Login\r\n            </button>\r\n\r\n            <button onclick=\"login('manager')\">\r\n                Manager Login\r\n            </button>\r\n        </section>\r\n\r\n        <!-- EMPLOYEE DASHBOARD -->\r\n        <section id=\"employee-dashboard\" style=\"display:none;\">\r\n\r\n            <h2>Employee Dashboard</h2>\r\n\r\n            <button onclick=\"logout()\">Logout</button>\r\n\r\n            <h3>My Work Schedule</h3>\r\n            <div id=\"employee-schedule\"></div>\r\n\r\n            <h3>Submit Availability</h3>\r\n            <form id=\"availability-form\">\r\n                <label for=\"available-date\">Available Date:</label>\r\n                <input type=\"date\" id=\"available-date\" required>\r\n\r\n                <label for=\"available-time\">Available Time:</label>\r\n                <input type=\"time\" id=\"available-time\" required>\r\n\r\n                <button type=\"submit\">Submit Availability</button>\r\n            </form>\r\n\r\n            <h3>Request Time Off</h3>\r\n            <form id=\"timeoff-form\">\r\n                <label for=\"timeoff-date\">Date:</label>\r\n                <input type=\"date\" id=\"timeoff-date\" required>\r\n\r\n                <label for=\"timeoff-reason\">Reason:</label>\r\n                <textarea id=\"timeoff-reason\" required></textarea>\r\n\r\n                <button type=\"submit\">Submit Request</button>\r\n            </form>\r\n\r\n            <h3>Request Shift Change</h3>\r\n            <form id=\"shiftchange-form\">\r\n                <label for=\"shift-date\">Shift Date:</label>\r\n                <input type=\"date\" id=\"shift-date\" required>\r\n\r\n                <label for=\"shift-reason\">Reason:</label>\r\n                <textarea id=\"shift-reason\" required></textarea>\r\n\r\n                <button type=\"submit\">Request Change</button>\r\n            </form>\r\n\r\n            <h3>My Requests</h3>\r\n            <div id=\"employee-requests\"></div>\r\n\r\n        </section>\r\n\r\n        <!-- MANAGER DASHBOARD -->\r\n        <section id=\"manager-dashboard\" style=\"display:none;\">\r\n\r\n            <h2>Manager Dashboard</h2>\r\n\r\n            <button onclick=\"logout()\">Logout</button>\r\n\r\n            <h3>Create Employee Schedule</h3>\r\n\r\n            <form id=\"schedule-form\">\r\n                <label for=\"employee-name\">Employee Name:</label>\r\n                <input type=\"text\" id=\"employee-name\" required>\r\n\r\n                <label for=\"schedule-date\">Shift Date:</label>\r\n                <input type=\"date\" id=\"schedule-date\" required>\r\n\r\n                <label for=\"start-time\">Start Time:</label>\r\n                <input type=\"time\" id=\"start-time\" required>\r\n\r\n                <label for=\"end-time\">End Time:</label>\r\n                <input type=\"time\" id=\"end-time\" required>\r\n\r\n                <button type=\"submit\">Add Shift</button>\r\n            </form>\r\n\r\n            <h3>Employee Schedules</h3>\r\n            <div id=\"manager-schedule\"></div>\r\n\r\n            <h3>Employee Availability</h3>\r\n            <div id=\"manager-availability\"></div>\r\n\r\n            <h3>Employee Requests</h3>\r\n            <div id=\"manager-requests\"></div>\r\n\r\n        </section>\r\n\r\n    </main>\r\n\r\n    <footer>\r\n        <p>CIS 350 Software Engineering | GVSU</p>\r\n    </footer>\r\n\r\n    <script src=\"script.js\"></script>\r\n\r\n<!-- Code injected by live-server -->\n<script>\n\t// <![CDATA[  <-- For SVG support\n\tif ('WebSocket' in window) {\n\t\t(function () {\n\t\t\tfunction refreshCSS() {\n\t\t\t\tvar sheets = [].slice.call(document.getElementsByTagName(\"link\"));\n\t\t\t\tvar head = document.getElementsByTagName(\"head\")[0];\n\t\t\t\tfor (var i = 0; i < sheets.length; ++i) {\n\t\t\t\t\tvar elem = sheets[i];\n\t\t\t\t\tvar parent = elem.parentElement || head;\n\t\t\t\t\tparent.removeChild(elem);\n\t\t\t\t\tvar rel = elem.rel;\n\t\t\t\t\tif (elem.href && typeof rel != \"string\" || rel.length == 0 || rel.toLowerCase() == \"stylesheet\") {\n\t\t\t\t\t\tvar url = elem.href.replace(/(&|\\?)_cacheOverride=\\d+/, '');\n\t\t\t\t\t\telem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());\n\t\t\t\t\t}\n\t\t\t\t\tparent.appendChild(elem);\n\t\t\t\t}\n\t\t\t}\n\t\t\tvar protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';\n\t\t\tvar address = protocol + window.location.host + window.location.pathname + '/ws';\n\t\t\tvar socket = new WebSocket(address);\n\t\t\tsocket.onmessage = function (msg) {\n\t\t\t\tif (msg.data == 'reload') window.location.reload();\n\t\t\t\telse if (msg.data == 'refreshcss') refreshCSS();\n\t\t\t};\n\t\t\tif (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {\n\t\t\t\tconsole.log('Live reload enabled.');\n\t\t\t\tsessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);\n\t\t\t}\n\t\t})();\n\t}\n\telse {\n\t\tconsole.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');\n\t}\n\t// ]]>\n</script>\n</body>\r\n</html>"
+  },
+  {
+    "url": "http://127.0.0.1:5500/script.js",
+    "ranges": [
+      {
+        "start": 0,
+        "end": 1664
+      },
+      {
+        "start": 1717,
+        "end": 2690
+      },
+      {
+        "start": 2932,
+        "end": 4931
+      },
+      {
+        "start": 4969,
+        "end": 14963
+      }
+    ],
+    "text": "\"use strict\";\r\n\r\n// GVSU Worker Scheduling App\r\n// CIS 350 - Introduction to Software Engineering\r\n// Release 2 Prototype\r\n\r\nconst STORAGE_KEY = \"gvsu_worker_scheduling_v1\";\r\nlet currentEmployee = null;\r\nlet currentRole = null;\r\n\r\n/**\r\n * Loads saved application data from local storage.\r\n * Initializes empty schedules, availability, and requests\r\n * if no valid saved data exists.\r\n * @returns {Object} Application data.\r\n */\r\nfunction loadData() {\r\n    const savedData = localStorage.getItem(STORAGE_KEY);\r\n\r\n    if (savedData) {\r\n        try {\r\n            const parsed = JSON.parse(savedData);\r\n\r\n            if (\r\n                parsed &&\r\n                Array.isArray(parsed.schedules) &&\r\n                Array.isArray(parsed.availability) &&\r\n                Array.isArray(parsed.requests)\r\n            ) {\r\n                return parsed;\r\n            }\r\n        } catch (error) {\r\n            console.error(\"Unable to load saved data:\", error);\r\n        }\r\n    }\r\n\r\n    return {\r\n        schedules: [],\r\n        availability: [],\r\n        requests: []\r\n    };\r\n}\r\n\r\nconst appData = loadData();\r\n\r\n/**\r\n * Saves the current application data to browser local storage.\r\n */\r\nfunction saveData() {\r\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));\r\n}\r\n\r\n/**\r\n * Generates a random identifier for schedules,\r\n * availability submissions, and employee requests.\r\n * @returns {string} Generated identifier.\r\n */\r\nfunction generateId() {\r\n    if (window.crypto.randomUUID) {\r\n        return window.crypto.randomUUID();\r\n    }\r\n\r\n    const values = new Uint32Array(4);\r\n    window.crypto.getRandomValues(values);\r\n\r\n    return Array.from(values, value =>\r\n        value.toString(16).padStart(8, \"0\")\r\n    ).join(\"-\");\r\n}\r\n\r\n// Format a date without timezone conversion.\r\n/**\r\n * Formats a date for display without timezone conversion.\r\n */\r\nfunction formatDate(dateString) {\r\n    if (!dateString) return \"\";\r\n\r\n    const parts = dateString.split(\"-\");\r\n\r\n    if (parts.length !== 3) return dateString;\r\n\r\n    return `${parts[1]}/${parts[2]}/${parts[0]}`;\r\n}\r\n\r\n// Format a 24-hour time.\r\n/**\r\n * Converts a 24-hour time into a 12-hour display format.\r\n */\r\nfunction formatTime(timeString) {\r\n    if (!timeString) return \"\";\r\n\r\n    const [hours, minutes] = timeString.split(\":\").map(Number);\r\n\r\n    const period = hours >= 12 ? \"PM\" : \"AM\";\r\n    const displayHour = hours % 12 || 12;\r\n\r\n    return `${displayHour}:${String(minutes).padStart(2, \"0\")} ${period}`;\r\n}\r\n\r\n// Prevent user-entered text from being interpreted as HTML.\r\n/**\r\n * Escapes special HTML characters in user-entered text.\r\n */\r\nfunction escapeHTML(value) {\r\n    return String(value).replace(/[&<>\"']/g, character => {\r\n        const replacements = {\r\n            \"&\": \"&amp;\",\r\n            \"<\": \"&lt;\",\r\n            \">\": \"&gt;\",\r\n            \"\\\"\": \"&quot;\",\r\n            \"'\": \"&#39;\"\r\n        };\r\n\r\n        return replacements[character];\r\n    });\r\n}\r\n\r\n// Create a card for displaying information.\r\n/**\r\n * Creates an HTML card for displaying information.\r\n */\r\nfunction createCard(content) {\r\n    return `<div class=\"card\">${content}</div>`;\r\n}\r\n\r\n// LOGIN AND LOGOUT\r\n\r\n/**\r\n * Opens the selected prototype dashboard and identifies the employee by name.\r\n */\r\nfunction login(role) {\r\n    if (role !== \"employee\" && role !== \"manager\") {\r\n        return;\r\n    }\r\n    if (role === \"employee\") {\r\n        const employeeName = document\r\n            .getElementById(\"login-employee-name\")\r\n            .value.trim();\r\n\r\n        if (!employeeName) {\r\n            alert(\"Please enter your employee name.\");\r\n            return;\r\n        }\r\n\r\n        currentEmployee = employeeName;\r\n    } else {\r\n        currentEmployee = null;\r\n    }\r\n\r\n    currentRole = role;\r\n\r\n    document.getElementById(\"login-section\").style.display = \"none\";\r\n\r\n    document.getElementById(\"employee-dashboard\").style.display =\r\n        role === \"employee\" ? \"block\" : \"none\";\r\n\r\n    document.getElementById(\"manager-dashboard\").style.display =\r\n        role === \"manager\" ? \"block\" : \"none\";\r\n\r\n    renderAll();\r\n}\r\n\r\n/**\r\n * Clears the current session and returns to the login screen.\r\n */\r\nfunction logout() {\r\n    currentRole = null;\r\n    currentEmployee = null;\r\n    document.getElementById(\"login-employee-name\").value = \"\";\r\n\r\n    document.getElementById(\"login-section\").style.display = \"block\";\r\n    document.getElementById(\"employee-dashboard\").style.display = \"none\";\r\n    document.getElementById(\"manager-dashboard\").style.display = \"none\";\r\n}\r\n\r\n// EMPLOYEE SCHEDULE\r\n\r\n/**\r\n * Displays shifts assigned to the current employee.\r\n */\r\nfunction renderEmployeeSchedule() {\r\n    const container = document.getElementById(\"employee-schedule\");\r\n\r\n    const shifts = appData.schedules\r\n        .filter(shift =>\r\n            currentEmployee !== null &&\r\n    shift.employee.trim().toLowerCase() ===\r\n    currentEmployee.trim().toLowerCase()\r\n        )\r\n        .sort((a, b) => a.date.localeCompare(b.date));\r\n\r\n    if (shifts.length === 0) {\r\n        container.innerHTML = \"<p>No shifts have been assigned yet.</p>\";\r\n        return;\r\n    }\r\n\r\n    container.innerHTML = shifts.map(shift => createCard(`\r\n        <p><strong>Date:</strong> ${formatDate(shift.date)}</p>\r\n        <p><strong>Time:</strong>\r\n            ${formatTime(shift.start)} - ${formatTime(shift.end)}\r\n        </p>\r\n    `)).join(\"\");\r\n}\r\n\r\n// MANAGER SCHEDULE\r\n\r\n/**\r\n * Displays all scheduled employee shifts.\r\n */\r\nfunction renderManagerSchedule() {\r\n    const container = document.getElementById(\"manager-schedule\");\r\n\r\n    const shifts = [...appData.schedules]\r\n        .sort((a, b) => a.date.localeCompare(b.date));\r\n\r\n    if (shifts.length === 0) {\r\n        container.innerHTML = \"<p>No employee shifts have been created.</p>\";\r\n        return;\r\n    }\r\n\r\n    container.innerHTML = shifts.map(shift => createCard(`\r\n        <p><strong>Employee:</strong> ${escapeHTML(shift.employee)}</p>\r\n        <p><strong>Date:</strong> ${formatDate(shift.date)}</p>\r\n        <p><strong>Time:</strong>\r\n            ${formatTime(shift.start)} - ${formatTime(shift.end)}\r\n        </p>\r\n    `)).join(\"\");\r\n}\r\n\r\n// EMPLOYEE AVAILABILITY\r\n\r\n/**\r\n * Displays employee availability submissions.\r\n */\r\nfunction renderManagerAvailability() {\r\n    const container = document.getElementById(\"manager-availability\");\r\n\r\n    if (appData.availability.length === 0) {\r\n        container.innerHTML = \"<p>No availability has been submitted.</p>\";\r\n        return;\r\n    }\r\n\r\n    container.innerHTML = appData.availability.map(item => createCard(`\r\n        <p><strong>Employee:</strong> ${escapeHTML(item.employee)}</p>\r\n        <p><strong>Date:</strong> ${formatDate(item.date)}</p>\r\n        <p><strong>Available From:</strong> ${formatTime(item.time)}</p>\r\n    `)).join(\"\");\r\n}\r\n\r\n// EMPLOYEE REQUESTS\r\n\r\n/**\r\n * Displays requests and statuses for the current employee.\r\n */\r\nfunction renderEmployeeRequests() {\r\n    const container = document.getElementById(\"employee-requests\");\r\n\r\n    const requests = appData.requests.filter(\r\n        request =>\r\n            currentEmployee !== null &&\r\n    request.employee.trim().toLowerCase() ===\r\n    currentEmployee.trim().toLowerCase()\r\n    );\r\n\r\n    if (requests.length === 0) {\r\n        container.innerHTML = \"<p>You have not submitted any requests.</p>\";\r\n        return;\r\n    }\r\n\r\n    container.innerHTML = requests.map(request => createCard(`\r\n        <p><strong>Type:</strong> ${escapeHTML(request.type)}</p>\r\n        <p><strong>Date:</strong> ${formatDate(request.date)}</p>\r\n        <p><strong>Reason:</strong> ${escapeHTML(request.reason)}</p>\r\n        <p>\r\n            <strong>Status:</strong>\r\n            <span class=\"status ${request.status.toLowerCase()}\">\r\n                ${escapeHTML(request.status)}\r\n            </span>\r\n        </p>\r\n    `)).join(\"\");\r\n}\r\n\r\n// MANAGER REQUESTS\r\n\r\n/**\r\n * Displays employee requests and approval controls.\r\n */\r\nfunction renderManagerRequests() {\r\n    const container = document.getElementById(\"manager-requests\");\r\n\r\n    if (appData.requests.length === 0) {\r\n        container.innerHTML = \"<p>No employee requests have been submitted.</p>\";\r\n        return;\r\n    }\r\n\r\n    container.innerHTML = \"\";\r\n\r\n    appData.requests.forEach(request => {\r\n        const card = document.createElement(\"div\");\r\n        card.className = \"card\";\r\n\r\n        card.innerHTML = `\r\n            <p><strong>Employee:</strong> ${escapeHTML(request.employee)}</p>\r\n            <p><strong>Type:</strong> ${escapeHTML(request.type)}</p>\r\n            <p><strong>Date:</strong> ${formatDate(request.date)}</p>\r\n            <p><strong>Reason:</strong> ${escapeHTML(request.reason)}</p>\r\n            <p>\r\n                <strong>Status:</strong>\r\n                <span class=\"status ${request.status.toLowerCase()}\">\r\n                    ${escapeHTML(request.status)}\r\n                </span>\r\n            </p>\r\n        `;\r\n\r\n        if (request.status === \"Pending\") {\r\n            const approveButton = document.createElement(\"button\");\r\n            approveButton.textContent = \"Approve\";\r\n            approveButton.className = \"approve-btn\";\r\n\r\n            approveButton.addEventListener(\"click\", () => {\r\n                updateRequestStatus(request.id, \"Approved\");\r\n            });\r\n\r\n            const denyButton = document.createElement(\"button\");\r\n            denyButton.textContent = \"Deny\";\r\n            denyButton.className = \"deny-btn\";\r\n\r\n            denyButton.addEventListener(\"click\", () => {\r\n                updateRequestStatus(request.id, \"Denied\");\r\n            });\r\n\r\n            card.appendChild(approveButton);\r\n            card.appendChild(denyButton);\r\n        }\r\n\r\n        container.appendChild(card);\r\n    });\r\n}\r\n\r\n// APPROVE OR DENY REQUESTS\r\n\r\n/**\r\n * Allows a manager to approve or deny a pending request.\r\n */\r\nfunction updateRequestStatus(requestId, status) {\r\n    if (currentRole !== \"manager\") {\r\n        return;\r\n    }\r\n\r\n    const request = appData.requests.find(\r\n        item => item.id === requestId\r\n    );\r\n\r\n    if (!request || request.status !== \"Pending\") {\r\n        return;\r\n    }\r\n\r\n    if (status !== \"Approved\" && status !== \"Denied\") {\r\n        return;\r\n    }\r\n\r\n    request.status = status;\r\n\r\n    saveData();\r\n    renderAll();\r\n}\r\n\r\n// UPDATE ALL DASHBOARDS\r\n\r\n/**\r\n * Refreshes all employee and manager dashboard sections.\r\n */\r\nfunction renderAll() {\r\n    renderEmployeeSchedule();\r\n    renderManagerSchedule();\r\n    renderManagerAvailability();\r\n    renderEmployeeRequests();\r\n    renderManagerRequests();\r\n}\r\n/**\r\n * Checks whether an employee already has an overlapping shift.\r\n *\r\n * @param {Array} schedules - Existing employee schedules.\r\n * @param {string} employee - Employee name.\r\n * @param {string} date - Proposed shift date.\r\n * @param {string} start - Proposed shift start time.\r\n * @param {string} end - Proposed shift end time.\r\n * @returns {boolean} True if a scheduling conflict exists.\r\n */\r\nfunction hasSchedulingConflict(schedules, employee, date, start, end) {\r\n    return schedules.some(shift =>\r\n        shift.employee.trim().toLowerCase() ===\r\n            employee.trim().toLowerCase() &&\r\n        shift.date === date &&\r\n        start < shift.end &&\r\n        end > shift.start\r\n    );\r\n}\r\n\r\n// FORM SUBMISSIONS\r\n\r\ndocument.getElementById(\"availability-form\")\r\n    .addEventListener(\"submit\", function(event) {\r\n        event.preventDefault();\r\n\r\n        if (currentRole !== \"employee\") return;\r\n\r\n        const date = document.getElementById(\"available-date\").value;\r\n        const time = document.getElementById(\"available-time\").value;\r\n\r\n        if (!date || !time) return;\r\n\r\n        appData.availability.push({\r\n            id: generateId(),\r\n            employee: currentEmployee,\r\n            date: date,\r\n            time: time\r\n        });\r\n\r\n        saveData();\r\n        renderAll();\r\n\r\n        this.reset();\r\n        alert(\"Availability submitted successfully!\");\r\n    });\r\n\r\ndocument.getElementById(\"timeoff-form\")\r\n    .addEventListener(\"submit\", function(event) {\r\n        event.preventDefault();\r\n\r\n        if (currentRole !== \"employee\") return;\r\n\r\n        const date = document.getElementById(\"timeoff-date\").value;\r\n        const reason = document.getElementById(\"timeoff-reason\").value.trim();\r\n\r\n        if (!date || !reason) return;\r\n\r\n        appData.requests.push({\r\n            id: generateId(),\r\n            employee: currentEmployee,\r\n            type: \"Time Off\",\r\n            date: date,\r\n            reason: reason,\r\n            status: \"Pending\"\r\n        });\r\n\r\n        saveData();\r\n        renderAll();\r\n\r\n        this.reset();\r\n        alert(\"Time-off request submitted!\");\r\n    });\r\n\r\ndocument.getElementById(\"shiftchange-form\")\r\n    .addEventListener(\"submit\", function(event) {\r\n        event.preventDefault();\r\n\r\n        if (currentRole !== \"employee\") return;\r\n\r\n        const date = document.getElementById(\"shift-date\").value;\r\n        const reason = document.getElementById(\"shift-reason\").value.trim();\r\n\r\n        if (!date || !reason) return;\r\n\r\n        appData.requests.push({\r\n            id: generateId(),\r\n            employee: currentEmployee,\r\n            type: \"Shift Change\",\r\n            date: date,\r\n            reason: reason,\r\n            status: \"Pending\"\r\n        });\r\n\r\n        saveData();\r\n        renderAll();\r\n\r\n        this.reset();\r\n        alert(\"Shift-change request submitted!\");\r\n    });\r\n\r\ndocument.getElementById(\"schedule-form\")\r\n    .addEventListener(\"submit\", function(event) {\r\n        event.preventDefault();\r\n\r\n        if (currentRole !== \"manager\") return;\r\n\r\n        const employee = document.getElementById(\"employee-name\").value.trim();\r\n        const date = document.getElementById(\"schedule-date\").value;\r\n        const start = document.getElementById(\"start-time\").value;\r\n        const end = document.getElementById(\"end-time\").value;\r\n\r\n        if (!employee || !date || !start || !end) {\r\n            return;\r\n        }\r\n\r\n        if (end <= start) {\r\n            alert(\"The shift end time must be after the start time.\");\r\n            return;\r\n        }\r\n        if (hasSchedulingConflict(\r\n            appData.schedules, employee, date, start, end\r\n        )) {\r\n            alert(\"Scheduling conflict: This employee already has a shift during this time.\");\r\n            return;\r\n        }\r\n\r\n        appData.schedules.push({\r\n            id: generateId(),\r\n            employee: employee,\r\n            date: date,\r\n            start: start,\r\n            end: end\r\n        });\r\n\r\n        saveData();\r\n        renderAll();\r\n\r\n        this.reset();\r\n        alert(\"Employee shift created successfully!\");\r\n    });\r\n\r\n// Initialize the application.\r\nrenderAll();\r\n// Export functions for automated testing in Node.js.\r\nif (typeof module !== \"undefined\" && module.exports) {\r\n    module.exports = {\r\n        hasSchedulingConflict,\r\n        login,\r\n        logout,\r\n        renderAll,\r\n        updateRequestStatus\r\n    };\r\n}\r\n\r\n"
+  },
+  {
+    "url": "http://127.0.0.1:5500/style.css",
+    "ranges": [
+      {
+        "start": 23,
+        "end": 58
+      },
+      {
+        "start": 62,
+        "end": 217
+      },
+      {
+        "start": 235,
+        "end": 347
+      },
+      {
+        "start": 351,
+        "end": 403
+      },
+      {
+        "start": 407,
+        "end": 464
+      },
+      {
+        "start": 488,
+        "end": 590
+      },
+      {
+        "start": 620,
+        "end": 777
+      },
+      {
+        "start": 781,
+        "end": 829
+      },
+      {
+        "start": 833,
+        "end": 950
+      },
+      {
+        "start": 972,
+        "end": 1088
+      },
+      {
+        "start": 1092,
+        "end": 1136
+      },
+      {
+        "start": 1155,
+        "end": 1405
+      },
+      {
+        "start": 1409,
+        "end": 1458
+      },
+      {
+        "start": 1462,
+        "end": 1593
+      },
+      {
+        "start": 1610,
+        "end": 1751
+      },
+      {
+        "start": 1755,
+        "end": 1858
+      },
+      {
+        "start": 1862,
+        "end": 2027
+      },
+      {
+        "start": 2031,
+        "end": 2090
+      },
+      {
+        "start": 2094,
+        "end": 2133
+      },
+      {
+        "start": 2171,
+        "end": 2302
+      },
+      {
+        "start": 2306,
+        "end": 2493
+      },
+      {
+        "start": 2497,
+        "end": 2529
+      },
+      {
+        "start": 2533,
+        "end": 2571
+      },
+      {
+        "start": 2597,
+        "end": 2733
+      },
+      {
+        "start": 2737,
+        "end": 2803
+      },
+      {
+        "start": 2807,
+        "end": 2874
+      },
+      {
+        "start": 2878,
+        "end": 2943
+      },
+      {
+        "start": 2977,
+        "end": 3026
+      },
+      {
+        "start": 3030,
+        "end": 3085
+      },
+      {
+        "start": 3089,
+        "end": 3135
+      },
+      {
+        "start": 3139,
+        "end": 3191
+      },
+      {
+        "start": 3209,
+        "end": 3361
+      },
+      {
+        "start": 3401,
+        "end": 3420
+      },
+      {
+        "start": 3427,
+        "end": 3471
+      },
+      {
+        "start": 3479,
+        "end": 3546
+      },
+      {
+        "start": 3554,
+        "end": 3594
+      },
+      {
+        "start": 3602,
+        "end": 3682
+      },
+      {
+        "start": 3690,
+        "end": 3751
+      }
+    ],
+    "text": "/* GENERAL STYLING */\r\n* {\r\n    box-sizing: border-box;\r\n}\r\n\r\nbody {\r\n    font-family: Arial, sans-serif;\r\n    margin: 0;\r\n    padding: 0;\r\n    background-color: #f4f6fa;\r\n    color: #253247;\r\n    line-height: 1.6;\r\n}\r\n\r\n/* HEADER */\r\nheader {\r\n    background-color: #003087;\r\n    color: white;\r\n    text-align: center;\r\n    padding: 30px 20px;\r\n}\r\n\r\nheader h1 {\r\n    margin: 0;\r\n    font-size: 30px;\r\n}\r\n\r\nheader p {\r\n    margin: 8px 0 0;\r\n    font-size: 15px;\r\n}\r\n\r\n/* MAIN CONTENT */\r\nmain {\r\n    max-width: 1100px;\r\n    margin: 35px auto;\r\n    padding: 0 20px;\r\n    min-height: 65vh;\r\n}\r\n\r\n/* DASHBOARD SECTIONS */\r\nsection {\r\n    background: white;\r\n    padding: 30px;\r\n    margin-bottom: 25px;\r\n    border-radius: 12px;\r\n    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);\r\n}\r\n\r\nh2 {\r\n    color: #003087;\r\n    margin-top: 0;\r\n}\r\n\r\nh3 {\r\n    color: #003087;\r\n    margin-top: 35px;\r\n    padding-bottom: 10px;\r\n    border-bottom: 2px solid #e8edf5;\r\n}\r\n\r\n/* LOGIN PAGE */\r\n#login-section {\r\n    text-align: center;\r\n    max-width: 550px;\r\n    margin: 70px auto;\r\n    padding: 50px 30px;\r\n}\r\n\r\n#login-section h2 {\r\n    font-size: 28px;\r\n}\r\n\r\n/* BUTTONS */\r\nbutton {\r\n    background-color: #003087;\r\n    color: white;\r\n    border: none;\r\n    padding: 12px 20px;\r\n    border-radius: 6px;\r\n    font-size: 15px;\r\n    cursor: pointer;\r\n    margin: 10px 5px 10px 0;\r\n    transition: background-color 0.2s ease;\r\n}\r\n\r\nbutton:hover {\r\n    background-color: #0055b8;\r\n}\r\n\r\nbutton:focus-visible,\r\ninput:focus-visible,\r\ntextarea:focus-visible {\r\n    outline: 3px solid #ffcc00;\r\n    outline-offset: 2px;\r\n}\r\n\r\n/* FORMS */\r\nform {\r\n    background-color: #f8faff;\r\n    border: 1px solid #e1e7f0;\r\n    padding: 20px;\r\n    border-radius: 8px;\r\n    margin-top: 15px;\r\n}\r\n\r\nlabel {\r\n    display: block;\r\n    margin-top: 15px;\r\n    margin-bottom: 5px;\r\n    font-weight: bold;\r\n}\r\n\r\ninput,\r\ntextarea {\r\n    width: 100%;\r\n    padding: 11px;\r\n    border: 1px solid #cbd5e1;\r\n    border-radius: 6px;\r\n    font-size: 15px;\r\n    font-family: inherit;\r\n}\r\n\r\ntextarea {\r\n    min-height: 90px;\r\n    resize: vertical;\r\n}\r\n\r\nform button {\r\n    margin-top: 20px;\r\n}\r\n\r\n/* SCHEDULE AND REQUEST CARDS */\r\n#employee-schedule,\r\n#employee-requests,\r\n#manager-schedule,\r\n#manager-availability,\r\n#manager-requests {\r\n    margin-top: 15px;\r\n}\r\n\r\n.card {\r\n    background-color: #f8faff;\r\n    border: 1px solid #dce5f2;\r\n    border-left: 5px solid #003087;\r\n    padding: 15px 20px;\r\n    margin-bottom: 12px;\r\n    border-radius: 7px;\r\n}\r\n\r\n.card p {\r\n    margin: 5px 0;\r\n}\r\n\r\n.card strong {\r\n    color: #003087;\r\n}\r\n\r\n/* REQUEST STATUS */\r\n.status {\r\n    display: inline-block;\r\n    padding: 4px 12px;\r\n    border-radius: 20px;\r\n    font-size: 13px;\r\n    font-weight: bold;\r\n}\r\n\r\n.pending {\r\n    background-color: #fff3cd;\r\n    color: #856404;\r\n}\r\n\r\n.approved {\r\n    background-color: #d4edda;\r\n    color: #155724;\r\n}\r\n\r\n.denied {\r\n    background-color: #f8d7da;\r\n    color: #721c24;\r\n}\r\n\r\n/* MANAGER ACTION BUTTONS */\r\n.approve-btn {\r\n    background-color: #198754;\r\n}\r\n\r\n.approve-btn:hover {\r\n    background-color: #146c43;\r\n}\r\n\r\n.deny-btn {\r\n    background-color: #dc3545;\r\n}\r\n\r\n.deny-btn:hover {\r\n    background-color: #b02a37;\r\n}\r\n\r\n/* FOOTER */\r\nfooter {\r\n    background-color: #003087;\r\n    color: white;\r\n    text-align: center;\r\n    padding: 18px;\r\n    margin-top: 40px;\r\n    font-size: 14px;\r\n}\r\n\r\n/* MOBILE RESPONSIVENESS */\r\n@media (max-width: 600px) {\r\n    header h1 {\r\n        font-size: 23px;\r\n    }\r\n\r\n    main {\r\n        margin: 20px auto;\r\n        padding: 0 12px;\r\n    }\r\n\r\n    section {\r\n        padding: 20px;\r\n    }\r\n\r\n    #login-section {\r\n        margin: 30px auto;\r\n        padding: 30px 20px;\r\n    }\r\n\r\n    button {\r\n        width: 100%;\r\n        margin: 8px 0;\r\n    }\r\n}"
+  }
+]

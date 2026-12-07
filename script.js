@@ -1,14 +1,19 @@
-"use strict";
+﻿"use strict";
 
 // GVSU Worker Scheduling App
 // CIS 350 - Introduction to Software Engineering
-// Release 1 Prototype
+// Release 2 Prototype
 
 const STORAGE_KEY = "gvsu_worker_scheduling_v1";
 let currentEmployee = null;
 let currentRole = null;
 
-// Load saved data or initialize the application.
+/**
+ * Loads saved application data from local storage.
+ * Initializes empty schedules, availability, and requests
+ * if no valid saved data exists.
+ * @returns {Object} Application data.
+ */
 function loadData() {
     const savedData = localStorage.getItem(STORAGE_KEY);
 
@@ -36,23 +41,37 @@ function loadData() {
     };
 }
 
-let appData = loadData();
+const appData = loadData();
 
-// Save application data.
+/**
+ * Saves the current application data to browser local storage.
+ */
 function saveData() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
 }
 
-// Generate a unique identifier.
+/**
+ * Generates a random identifier for schedules,
+ * availability submissions, and employee requests.
+ * @returns {string} Generated identifier.
+ */
 function generateId() {
-    if (window.crypto && crypto.randomUUID) {
-        return crypto.randomUUID();
+    if (window.crypto.randomUUID) {
+        return window.crypto.randomUUID();
     }
 
-    return `${Date.now()}-${Math.random()}`;
+    const values = new Uint32Array(4);
+    window.crypto.getRandomValues(values);
+
+    return Array.from(values, value =>
+        value.toString(16).padStart(8, "0")
+    ).join("-");
 }
 
 // Format a date without timezone conversion.
+/**
+ * Formats a date for display without timezone conversion.
+ */
 function formatDate(dateString) {
     if (!dateString) return "";
 
@@ -64,6 +83,9 @@ function formatDate(dateString) {
 }
 
 // Format a 24-hour time.
+/**
+ * Converts a 24-hour time into a 12-hour display format.
+ */
 function formatTime(timeString) {
     if (!timeString) return "";
 
@@ -76,13 +98,16 @@ function formatTime(timeString) {
 }
 
 // Prevent user-entered text from being interpreted as HTML.
+/**
+ * Escapes special HTML characters in user-entered text.
+ */
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => {
         const replacements = {
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
-            '"': "&quot;",
+            "\"": "&quot;",
             "'": "&#39;"
         };
 
@@ -91,12 +116,18 @@ function escapeHTML(value) {
 }
 
 // Create a card for displaying information.
+/**
+ * Creates an HTML card for displaying information.
+ */
 function createCard(content) {
     return `<div class="card">${content}</div>`;
 }
 
 // LOGIN AND LOGOUT
 
+/**
+ * Opens the selected prototype dashboard and identifies the employee by name.
+ */
 function login(role) {
     if (role !== "employee" && role !== "manager") {
         return;
@@ -129,10 +160,13 @@ function login(role) {
     renderAll();
 }
 
+/**
+ * Clears the current session and returns to the login screen.
+ */
 function logout() {
     currentRole = null;
-currentEmployee = null;
-document.getElementById("login-employee-name").value = "";
+    currentEmployee = null;
+    document.getElementById("login-employee-name").value = "";
 
     document.getElementById("login-section").style.display = "block";
     document.getElementById("employee-dashboard").style.display = "none";
@@ -141,15 +175,18 @@ document.getElementById("login-employee-name").value = "";
 
 // EMPLOYEE SCHEDULE
 
+/**
+ * Displays shifts assigned to the current employee.
+ */
 function renderEmployeeSchedule() {
     const container = document.getElementById("employee-schedule");
 
     const shifts = appData.schedules
         .filter(shift =>
-    currentEmployee !== null &&
+            currentEmployee !== null &&
     shift.employee.trim().toLowerCase() ===
     currentEmployee.trim().toLowerCase()
-)
+        )
         .sort((a, b) => a.date.localeCompare(b.date));
 
     if (shifts.length === 0) {
@@ -167,6 +204,9 @@ function renderEmployeeSchedule() {
 
 // MANAGER SCHEDULE
 
+/**
+ * Displays all scheduled employee shifts.
+ */
 function renderManagerSchedule() {
     const container = document.getElementById("manager-schedule");
 
@@ -189,6 +229,9 @@ function renderManagerSchedule() {
 
 // EMPLOYEE AVAILABILITY
 
+/**
+ * Displays employee availability submissions.
+ */
 function renderManagerAvailability() {
     const container = document.getElementById("manager-availability");
 
@@ -206,12 +249,15 @@ function renderManagerAvailability() {
 
 // EMPLOYEE REQUESTS
 
+/**
+ * Displays requests and statuses for the current employee.
+ */
 function renderEmployeeRequests() {
     const container = document.getElementById("employee-requests");
 
     const requests = appData.requests.filter(
         request =>
-    currentEmployee !== null &&
+            currentEmployee !== null &&
     request.employee.trim().toLowerCase() ===
     currentEmployee.trim().toLowerCase()
     );
@@ -236,6 +282,9 @@ function renderEmployeeRequests() {
 
 // MANAGER REQUESTS
 
+/**
+ * Displays employee requests and approval controls.
+ */
 function renderManagerRequests() {
     const container = document.getElementById("manager-requests");
 
@@ -290,6 +339,9 @@ function renderManagerRequests() {
 
 // APPROVE OR DENY REQUESTS
 
+/**
+ * Allows a manager to approve or deny a pending request.
+ */
 function updateRequestStatus(requestId, status) {
     if (currentRole !== "manager") {
         return;
@@ -315,6 +367,9 @@ function updateRequestStatus(requestId, status) {
 
 // UPDATE ALL DASHBOARDS
 
+/**
+ * Refreshes all employee and manager dashboard sections.
+ */
 function renderAll() {
     renderEmployeeSchedule();
     renderManagerSchedule();
@@ -466,3 +521,14 @@ document.getElementById("schedule-form")
 
 // Initialize the application.
 renderAll();
+// Export functions for automated testing in Node.js.
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+        hasSchedulingConflict,
+        login,
+        logout,
+        renderAll,
+        updateRequestStatus
+    };
+}
+
