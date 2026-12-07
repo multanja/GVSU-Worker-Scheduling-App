@@ -5,8 +5,7 @@
 // Release 1 Prototype
 
 const STORAGE_KEY = "gvsu_worker_scheduling_v1";
-const DEMO_EMPLOYEE = "Student Employee";
-
+let currentEmployee = null;
 let currentRole = null;
 
 // Load saved data or initialize the application.
@@ -102,6 +101,20 @@ function login(role) {
     if (role !== "employee" && role !== "manager") {
         return;
     }
+    if (role === "employee") {
+        const employeeName = document
+            .getElementById("login-employee-name")
+            .value.trim();
+
+        if (!employeeName) {
+            alert("Please enter your employee name.");
+            return;
+        }
+
+        currentEmployee = employeeName;
+    } else {
+        currentEmployee = null;
+    }
 
     currentRole = role;
 
@@ -118,6 +131,8 @@ function login(role) {
 
 function logout() {
     currentRole = null;
+currentEmployee = null;
+document.getElementById("login-employee-name").value = "";
 
     document.getElementById("login-section").style.display = "block";
     document.getElementById("employee-dashboard").style.display = "none";
@@ -130,7 +145,11 @@ function renderEmployeeSchedule() {
     const container = document.getElementById("employee-schedule");
 
     const shifts = appData.schedules
-        .filter(shift => shift.employee === DEMO_EMPLOYEE)
+        .filter(shift =>
+    currentEmployee !== null &&
+    shift.employee.trim().toLowerCase() ===
+    currentEmployee.trim().toLowerCase()
+)
         .sort((a, b) => a.date.localeCompare(b.date));
 
     if (shifts.length === 0) {
@@ -191,7 +210,10 @@ function renderEmployeeRequests() {
     const container = document.getElementById("employee-requests");
 
     const requests = appData.requests.filter(
-        request => request.employee === DEMO_EMPLOYEE
+        request =>
+    currentEmployee !== null &&
+    request.employee.trim().toLowerCase() ===
+    currentEmployee.trim().toLowerCase()
     );
 
     if (requests.length === 0) {
@@ -335,7 +357,7 @@ document.getElementById("availability-form")
 
         appData.availability.push({
             id: generateId(),
-            employee: DEMO_EMPLOYEE,
+            employee: currentEmployee,
             date: date,
             time: time
         });
@@ -360,7 +382,7 @@ document.getElementById("timeoff-form")
 
         appData.requests.push({
             id: generateId(),
-            employee: DEMO_EMPLOYEE,
+            employee: currentEmployee,
             type: "Time Off",
             date: date,
             reason: reason,
@@ -387,7 +409,7 @@ document.getElementById("shiftchange-form")
 
         appData.requests.push({
             id: generateId(),
-            employee: DEMO_EMPLOYEE,
+            employee: currentEmployee,
             type: "Shift Change",
             date: date,
             reason: reason,
