@@ -1,0 +1,22 @@
+GVSU Worker Scheduling App - Release 2
+Code Coverage Report
+
+Automated tests: 22/22 passed
+Unit tests: 6/6 passed
+Integration tests: 16/16 passed
+
+Automated statement coverage: 85.26%
+Automated branch coverage: 76.04%
+Automated function coverage: 86.11%
+Automated line coverage: 89.77%
+
+Manual source-byte coverage: 97.77%
+
+Estimated combined function coverage: 91.67%
+Calculation: (31 + 2) / 36 * 100
+
+Limitation:
+Combined function coverage is estimated using
+automated function counts and manual source ranges.
+The manual report does not independently confirm
+every individual function invocation.
