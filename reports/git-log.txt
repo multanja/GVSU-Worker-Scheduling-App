@@ -1,0 +1,124 @@
+﻿*   commit 0b54cfa6d2f8540d3f68437ea2f7851cdd73b373 (HEAD -> main, tag: release-2, origin/main)
+|\  Merge: 68f992e 8c9ab9f
+| | Author: jasleen multani <multanja@mail.gvsu.edu>
+| | Date:   Mon Dec 7 15:16:24 2026 -0500
+| | 
+| |     Merge Release 2 into main
+| |   
+| *   commit 8c9ab9f51916dff9e963462987be4e4192243368 (origin/release-2-dev, release-2-dev)
+| |\  Merge: c7047cf e9021f3
+| | | Author: jasleen multani <multanja@mail.gvsu.edu>
+| | | Date:   Mon Dec 7 15:14:22 2026 -0500
+| | | 
+| | |     Merge testing and quality improvements into Release 2
+| | | 
+| | * commit e9021f332b53325cae00b77181b02087829eecff (origin/feature/testing-and-quality, feature/testing-and-quality)
+| |/  Author: jasleen multani <multanja@mail.gvsu.edu>
+| |   Date:   Mon Dec 7 15:13:27 2026 -0500
+| |   
+| |       Add automated tests, code coverage, static analysis, documentation and requirements traceability
+| |   
+| |    .gitignore                                   |    1 +
+| |    coverage/base.css                            |  611 ++++
+| |    coverage/block-navigation.js                 |   82 +
+| |    coverage/coverage-final.json                 |    2 +
+| |    coverage/coverage-summary.json               |    3 +
+| |    coverage/favicon.png                         |  Bin 0 -> 445 bytes
+| |    coverage/index.html                          |  127 +
+| |    coverage/prettify.css                        |  101 +
+| |    coverage/prettify.js                         |  937 ++++++
+| |    coverage/readex-pro-license.txt              |   93 +
+| |    coverage/readex-pro.woff2                    |  Bin 0 -> 31428 bytes
+| |    coverage/script.js.html                      | 1698 +++++++++++
+| |    coverage/sort-arrow-sprite.png               |  Bin 0 -> 138 bytes
+| |    coverage/sorter.js                           |  205 ++
+| |    coverage/theme.js                            |  150 +
+| |    docs/fonts/OpenSans-Bold-webfont.eot         |  Bin 0 -> 19544 bytes
+| |    docs/fonts/OpenSans-Bold-webfont.svg         | 1830 +++++++++++
+| |    docs/fonts/OpenSans-Bold-webfont.woff        |  Bin 0 -> 22432 bytes
+| |    docs/fonts/OpenSans-BoldItalic-webfont.eot   |  Bin 0 -> 20133 bytes
+| |    docs/fonts/OpenSans-BoldItalic-webfont.svg   | 1830 +++++++++++
+| |    docs/fonts/OpenSans-BoldItalic-webfont.woff  |  Bin 0 -> 23048 bytes
+| |    docs/fonts/OpenSans-Italic-webfont.eot       |  Bin 0 -> 20265 bytes
+| |    docs/fonts/OpenSans-Italic-webfont.svg       | 1830 +++++++++++
+| |    docs/fonts/OpenSans-Italic-webfont.woff      |  Bin 0 -> 23188 bytes
+| |    docs/fonts/OpenSans-Light-webfont.eot        |  Bin 0 -> 19514 bytes
+| |    docs/fonts/OpenSans-Light-webfont.svg        | 1831 +++++++++++
+| |    docs/fonts/OpenSans-Light-webfont.woff       |  Bin 0 -> 22248 bytes
+| |    docs/fonts/OpenSans-LightItalic-webfont.eot  |  Bin 0 -> 20535 bytes
+| |    docs/fonts/OpenSans-LightItalic-webfont.svg  | 1835 +++++++++++
+| |    docs/fonts/OpenSans-LightItalic-webfont.woff |  Bin 0 -> 23400 bytes
+| |    docs/fonts/OpenSans-Regular-webfont.eot      |  Bin 0 -> 19836 bytes
+| |    docs/fonts/OpenSans-Regular-webfont.svg      | 1831 +++++++++++
+| |    docs/fonts/OpenSans-Regular-webfont.woff     |  Bin 0 -> 22660 bytes
+| |    docs/global.html                             | 1832 +++++++++++
+| |    docs/index.html                              |   65 +
+| |    docs/script.js.html                          |  585 ++++
+| |    docs/scripts/linenumber.js                   |   25 +
+| |    docs/scripts/prettify/Apache-License-2.0.txt |  202 ++
+| |    docs/scripts/prettify/lang-css.js            |    2 +
+| |    docs/scripts/prettify/prettify.js            |   28 +
+| |    docs/styles/jsdoc-default.css                |  358 +++
+| |    docs/styles/prettify-jsdoc.css               |  111 +
+| |    docs/styles/prettify-tomorrow.css            |  132 +
+| |    eslint.config.mjs                            |   34 +
+| |    package-lock.json                            | 3171 ++++++++++++++++++++
+| |    package.json                                 |   32 +
+| |    reports/coverage-summary.txt                 |   22 +
+| |    reports/eslint-after.json                    |    1 +
+| |    reports/eslint-before.json                   |    1 +
+| |    reports/manual-coverage.json                 |  212 ++
+| |    reports/requirements-traceability.md         |  163 +
+| |    reports/sonar-after.json                     |    1 +
+| |    reports/sonar-before.json                    |    1 +
+| |    script.js                                    |   98 +-
+| |    sonar.config.mjs                             |   17 +
+| |    tests/integration.test.js                    |  348 +++
+| |    tests/unit.test.js                           |   78 +
+| |    vitest.config.mjs                            |   13 +
+| |    58 files changed, 22513 insertions(+), 16 deletions(-)
+| |   
+| *   commit c7047cfee4323c9bfecff8c31d1c3bf93f52187c
+| |\  Merge: ed3296a 021d265
+| | | Author: jasleen multani <multanja@mail.gvsu.edu>
+| | | Date:   Mon Dec 7 13:32:37 2026 -0500
+| | | 
+| | |     Merge multiple employee profiles into Release 2
+| | | 
+| | * commit 021d265477d7c097c5caafd61366fffc37defb13 (origin/feature/multiple-employees, feature/multiple-employees)
+| |/  Author: jasleen multani <multanja@mail.gvsu.edu>
+| |   Date:   Mon Dec 7 13:31:27 2026 -0500
+| |   
+| |       Implement multiple employee profiles and employee-specific data filtering
+| |   
+| |    index.html |  4 ++++
+| |    script.js  | 36 +++++++++++++++++++++++++++++-------
+| |    2 files changed, 33 insertions(+), 7 deletions(-)
+| | 
+| * commit ed3296a9e471605c4bf3b339c0c60e75238c2009
+|/| Merge: 68f992e 3986998
+| | Author: jasleen multani <multanja@mail.gvsu.edu>
+| | Date:   Mon Dec 7 12:57:23 2026 -0500
+| | 
+| |     Merge scheduling conflict detection feature
+| | 
+| * commit 3986998edf01d5e8749f5a291f75feb38fef5e00 (origin/feature/scheduling-conflicts, feature/scheduling-conflicts)
+|/  Author: jasleen multani <multanja@mail.gvsu.edu>
+|   Date:   Mon Dec 7 12:57:01 2026 -0500
+|   
+|       Implement scheduling conflict detection for Release 2
+|   
+|    script.js | 25 +++++++++++++++++++++++++
+|    1 file changed, 25 insertions(+)
+| 
+* commit 68f992e7d8d4cd195e9c719e2059a025cdd24783 (tag: release-1)
+  Author: jasleen multani <multanja@mail.gvsu.edu>
+  Date:   Thu Nov 5 14:43:10 2026 -0500
+  
+      Initial working scheduling app prototype
+  
+   README.md  |   0
+   index.html | 126 ++++++++++++++++++
+   script.js  | 421 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+   style.css  | 234 +++++++++++++++++++++++++++++++++
+   4 files changed, 781 insertions(+)
